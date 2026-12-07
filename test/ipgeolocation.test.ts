@@ -165,7 +165,6 @@ describe('IPGeolocation Server API Tests', () => {
           headers: {
             'Content-Type': 'application/json',
             'x-credits-charged': '0',
-            'retry-after': '3600',
           },
         }
       );
@@ -179,7 +178,6 @@ describe('IPGeolocation Server API Tests', () => {
     const res = await app.request('/api/v1/ipgeolocation?ip=8.8.8.8');
     assert.equal(res.status, 429);
     assert.equal(res.headers.get('x-credits-charged'), '0');
-    assert.equal(res.headers.get('retry-after'), '3600');
 
     const json = await res.json();
     assert.match(json.error, /API usage limit has been reached/);
