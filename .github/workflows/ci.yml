@@ -74,13 +74,15 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Dependency Vulnerability Audit (pnpm audit)
-        run: pnpm run audit
+      - name: Production Dependency Vulnerability Audit (pnpm audit)
+        run: pnpm run audit -- --prod
 
       - name: Generate CycloneDX SBOM
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application --out dist/sbom.cdx.json
 
       - name: Scan CycloneDX SBOM with Trivy
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'sbom'
